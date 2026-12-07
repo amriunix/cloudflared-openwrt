@@ -94,45 +94,8 @@ The `Registered tunnel connection` messages indicate that cloudflared has establ
 | Live logs       | `logread -f -e cloudflared`       |
 | Version         | `cloudflared --version`           |
 
-# **Persistent filesystem layout**
 
-**JUVISY /**
-
-**usr/bin/**
-
-cloudflared
-
-36.1 MiB
-
-cloudflared.bak
-
-After upgrade
-
-**etc/init.d/**
-
-cloudflared
-
-procd service
-
-**etc/cloudflared/**
-
-token
-
-0600
-
-**root/cloudflared/**
-
-cloudflared.init
-
-install.sh
-
-enable.sh
-
-disable.sh
-
-upgrade.sh
-
-## **Preserve files during firmware upgrades**
+# **Preserve files during firmware upgrades**
 
 Add the necessary paths to `/etc/sysupgrade.conf`, avoiding duplicate entries:
 
@@ -141,7 +104,7 @@ for path in \
     /etc/cloudflared/ \
     /etc/init.d/cloudflared \
     /usr/bin/cloudflared \
-    /root/cloudflared/
+    /root/cloudflared-openwrt/
 do
     grep -qxF "$path" /etc/sysupgrade.conf ||
         echo "$path" >> /etc/sysupgrade.conf
